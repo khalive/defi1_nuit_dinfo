@@ -1,0 +1,307 @@
+:root {
+  /* Palette de couleurs moderne (Inspirée de Tailwind/Vercel) */
+  --primary: #3b82f6;       /* Bleu vibrant */
+  --primary-hover: #2563eb;
+  --bg-app: #f3f4f6;        /* Gris très clair pour le fond */
+  --bg-modal: #ffffff;
+  --text-main: #111827;
+  --text-secondary: #6b7280;
+  --border: #e5e7eb;
+  --input-bg: #f9fafb;
+  --danger: #ef4444;
+  --success: #10b981;
+  
+  /* Ombres et Arrondis */
+  --radius-lg: 24px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Empêche le scroll sur le body */
+}
+
+/* Arrière-plan décoratif */
+.app-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top left, #e0e7ff, transparent 40%),
+              radial-gradient(circle at bottom right, #fce7f3, transparent 40%);
+  z-index: -1;
+}
+
+/* --- LE CONTENEUR MODAL --- */
+.settings-modal {
+  width: 900px;
+  height: 85vh; /* Prend 85% de la hauteur */
+  background: var(--bg-modal);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.8);
+  animation: modalFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- HEADER --- */
+.modal-header {
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.icon-wrapper {
+  background: linear-gradient(135deg, var(--primary), #60a5fa);
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.brand h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.brand .subtitle { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+
+/* Décoration style Mac (points colorés) */
+.window-controls { display: flex; gap: 8px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.close { background: #ff5f57; }
+.minimize { background: #febc2e; }
+.expand { background: #28c840; }
+
+/* --- CONTENU PRINCIPAL --- */
+.modal-content {
+  flex: 1;
+  overflow-y: auto; /* Scroll à l'intérieur de la modale */
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar personnalisée */
+.modal-content::-webkit-scrollbar { width: 8px; }
+.modal-content::-webkit-scrollbar-thumb { background-color: #d1d5db; border-radius: 4px; }
+.modal-content::-webkit-scrollbar-track { background: transparent; }
+
+/* --- SECTION AJOUT (ADD) --- */
+.add-section-wrapper {
+  position: sticky;
+  top: 0;
+  background: var(--bg-modal);
+  padding: 32px 32px 20px 32px;
+  z-index: 10;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+/* Ajoute une bordure si on scrolle */
+.modal-content:has(.list-section:hover) .add-section-wrapper {
+    /* Astuce moderne, ou gérer via JS pour border on scroll */
+}
+
+.add-site-card {
+  background: var(--input-bg);
+  padding: 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.add-site-card label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-main);
+}
+
+.input-row { display: flex; gap: 12px; }
+
+.input-container {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-secondary);
+  font-size: 20px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 0.2s;
+  outline: none;
+}
+
+input[type="text"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.btn-primary {
+  background: var(--text-main); /* Noir ou Bleu */
+  color: white;
+  border: none;
+  padding: 0 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.1s, opacity 0.2s;
+}
+
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+/* --- SECTION LISTE --- */
+.list-section {
+  padding: 10px 32px 40px 32px;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  margin-top: 20px;
+}
+
+.list-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+/* Boutons Pills (Select, Import) */
+.actions-toolbar { display: flex; gap: 8px; }
+
+.action-pill {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.action-pill:hover { background: var(--input-bg); border-color: #d1d5db; }
+.action-pill span.material-symbols-rounded { font-size: 18px; }
+
+.action-pill.danger {
+  background: #fef2f2;
+  color: var(--danger);
+  border-color: #fecaca;
+}
+.action-pill.danger:hover { background: #fee2e2; }
+
+/* --- LA LISTE (UL) --- */
+.site-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); /* Grille responsive */
+  gap: 16px;
+}
+
+/* Style des items (générés par JS) */
+.site-item {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.site-item:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+.site-info { display: flex; align-items: center; gap: 12px; overflow: hidden; }
+.site-favicon { width: 24px; height: 24px; border-radius: 4px; }
+.site-domain { font-weight: 500; font-size: 15px; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Boutons d'action sur l'item */
+.item-actions { display: flex; gap: 8px; opacity: 0; transition: opacity 0.2s; }
+.site-item:hover .item-actions { opacity: 1; } /* Visible au survol */
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+}
+.icon-btn:hover { background: var(--input-bg); color: var(--text-main); }
+.icon-btn.delete:hover { color: var(--danger); background: #fef2f2; }
+
+/* Case à cocher (Mode select) */
+.site-checkbox { width: 18px; height: 18px; accent-color: var(--primary); margin-right: 12px; cursor: pointer; }
+
+/* --- ETAT VIDE --- */
+.empty-state {
+  text-align: center;
+  padding: 60px 0;
+  color: var(--text-secondary);
+}
+.empty-icon { font-size: 48px; color: #d1d5db; margin-bottom: 16px; display: block; }
+.empty-state h3 { font-size: 16px; margin: 0 0 8px 0; color: var(--text-main); }
+.empty-state p { margin: 0; font-size: 14px; }  

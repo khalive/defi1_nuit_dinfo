@@ -1,0 +1,95 @@
+/* Highlight lors du survol (Inchangé) */
+.pc-highlight {
+  outline: 2px solid #1a73e8 !important;
+  background-color: rgba(26, 115, 232, 0.15) !important;
+  cursor: crosshair !important;
+  z-index: 2147483646; /* Juste en dessous du panneau */
+}
+
+/* --- PANNEAU DE CONTRÔLE (Overlay) --- */
+#pc-control-panel {
+  position: fixed;
+  bottom: 20px;
+  right: 20px; /* Coin en bas à droite */
+  width: 220px;
+  background-color: #ffffff;
+  color: #202124;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  z-index: 2147483647; /* Très haut pour être au dessus de tout */
+  overflow: hidden;
+  animation: pc-slide-in 0.3s ease-out;
+  user-select: none;
+}
+
+@keyframes pc-slide-in {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.pc-panel-header {
+  background-color: #1a73e8; /* Bleu Google */
+  color: white;
+  padding: 10px 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pc-icon {
+  font-family: 'Material Symbols Rounded', sans-serif; /* Fallback si chargé */
+  font-size: 16px;
+}
+
+.pc-panel-content {
+  padding: 15px;
+}
+
+.pc-row {
+  margin-bottom: 8px;
+  color: #1a73e8;
+}
+
+.pc-divider {
+  height: 1px;
+  background-color: #f1f3f4;
+  margin: 8px 0;
+}
+
+.pc-instruction {
+  margin-bottom: 6px;
+  color: #5f6368;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pc-key {
+  background-color: #f1f3f4;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 11px;
+  color: #3c4043;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.1);
+}
+
+/* Message Flash (Feedback action) */
+#pc-flash-msg {
+  background-color: #3c4043;
+  color: white;
+  text-align: center;
+  padding: 8px;
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
